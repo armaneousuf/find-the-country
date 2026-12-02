@@ -18,19 +18,19 @@ const Country = ({ country }) => {
 
         <ul className="stats">
           <li>
-            <span>Capital</span>
+            <span>Capital: </span>
             <strong>{country.capital?.capital?.[0] || "N/A"}</strong>
           </li>
           <li>
-            <span>Population</span>
+            <span>Population: </span>
             <strong>{country.population.population.toLocaleString()}</strong>
           </li>
           <li>
-            <span>Area</span>
+            <span>Area: </span>
             <strong>{country.area.area.toLocaleString()} km²</strong>
           </li>
           <li>
-            <span>Language</span>
+            <span>Language: </span>
             <strong>{language}</strong>
           </li>
         </ul>

@@ -10,9 +10,15 @@ const Countries = ({ countriesPromise }) => {
 
   return (
     <section>
-      <h2 className="count">
-        Showing <span>{visibleCountries.length}</span> countries
-      </h2>
+      <div className="count">
+        <h2>
+          Showing <span>{visibleCountries.length}</span> countries
+        </h2>
+        <div className="search-group">
+          <label htmlFor="input">Search Country</label>
+          <input type="text" id="input" />
+        </div>
+      </div>
 
       <div className="grid">
         {visibleCountries.map((country) => (
