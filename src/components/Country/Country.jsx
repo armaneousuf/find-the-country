@@ -13,7 +13,7 @@ const Country = ({ country }) => {
     <article className="card">
       <div className="card-flag">
         <img
-          src={country.flags.flags.png}
+          src={country.flags?.flags?.svg || country.flags?.flags?.png}
           alt={country.flags.flags.alt || `Flag of ${country.name.common}`}
           loading="lazy"
         />
