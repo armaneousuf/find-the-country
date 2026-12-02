@@ -16,11 +16,6 @@ const countriesPromiseData = countriesPromise();
 function App() {
   return (
     <main>
-      <header className="hero">
-        <h1>🌍 Explore Countries</h1>
-        <p>Flags, capitals, populations and more, all in one place.</p>
-      </header>
-
       <Suspense
         fallback={
           <div className="loader">
