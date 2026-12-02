@@ -105,10 +105,16 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+@media (max-width: 600px) {
+  .count {
+    flex-direction: column;
+  }
+}
+
 /* Grid */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
   gap: 1.5rem;
 }
 

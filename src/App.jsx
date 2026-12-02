@@ -4,7 +4,11 @@ import Countries from "./components/Countries/Countries";
 
 const countriesPromise = async () => {
   const res = await fetch("https://openapi.programming-hero.com/api/all");
-  return res.json();
+  const data = await res.json();
+  
+  return [...data].sort((a, b) => 
+  a.name.common.localeCompare(b.name.common)
+  )
 };
 
 const countriesPromiseData = countriesPromise();

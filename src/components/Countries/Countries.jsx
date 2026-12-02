@@ -16,7 +16,7 @@ const Countries = ({ countriesPromise }) => {
         </h2>
         <div className="search-group">
           <label htmlFor="input">Search Country</label>
-          <input type="text" id="input" />
+          <input type="text" id="input" placeholder="search a country" />
         </div>
       </div>
 
