@@ -1,6 +1,13 @@
+import { useState } from "react";
+
 const Country = ({ country }) => {
   const language =
     Object.values(country.languages?.languages ?? {})[0] || "N/A";
+
+    const [toggle, setToggle] = useState(false)
+    function handleBtn() {
+      setToggle(prevToggle => !prevToggle);
+    }
 
   return (
     <article className="card">
@@ -14,7 +21,10 @@ const Country = ({ country }) => {
       </div>
 
       <div className="card-body">
-        <h3>{country.name.common}</h3>
+        <div className="card-header-row">
+          <h3>{country.name.common}</h3>
+          <button className={`card-btn ${toggle ? "card-btn--visited" : "card-btn-unvisited"}`} type="button" onClick={handleBtn}>{toggle ? "Visited" : "Not visited"}</button>
+        </div>
 
         <ul className="stats">
           <li>
