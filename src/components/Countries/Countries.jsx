@@ -9,12 +9,17 @@ const Countries = ({ countriesPromise }) => {
     .filter((country) => country.name.common !== "Israel");
 
   return (
-    <div>
-      <h2>Data: {visibleCountries.length}</h2>
-      {visibleCountries.map((country) => (
-        <Country key={country.cca3.cca3} country={country} />
-      ))}
-    </div>
+    <section>
+      <h2 className="count">
+        Showing <span>{visibleCountries.length}</span> countries
+      </h2>
+
+      <div className="grid">
+        {visibleCountries.map((country) => (
+          <Country key={country.cca3.cca3} country={country} />
+        ))}
+      </div>
+    </section>
   );
 };
 

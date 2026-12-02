@@ -1,18 +1,41 @@
 const Country = ({ country }) => {
+  const language =
+    Object.values(country.languages?.languages ?? {})[0] || "N/A";
+
   return (
-    <div>
-      <div className="nav">
-        <p>Country: {country.name.common}</p>
-        <p>Capital: {country.capital?.capital?.[0] || "N/A"}</p>
-        <p>Population: {country.population.population}</p>
-        <p>Region: {country.region.region}</p>
-        <p>Area: {country.area.area}</p>
-        <p>Languages: {Object.values(country.languages?.languages ?? {}).slice(0, 1)}</p>
+    <article className="card">
+      <div className="card-flag">
+        <img
+          src={country.flags.flags.png}
+          alt={country.flags.flags.alt || `Flag of ${country.name.common}`}
+          loading="lazy"
+        />
+        <span className="badge">{country.region.region}</span>
       </div>
-      <div className="img-center">
-        <img src={country.flags.flags.png} alt={country.flags.flags.alt} />
+
+      <div className="card-body">
+        <h3>{country.name.common}</h3>
+
+        <ul className="stats">
+          <li>
+            <span>Capital</span>
+            <strong>{country.capital?.capital?.[0] || "N/A"}</strong>
+          </li>
+          <li>
+            <span>Population</span>
+            <strong>{country.population.population.toLocaleString()}</strong>
+          </li>
+          <li>
+            <span>Area</span>
+            <strong>{country.area.area.toLocaleString()} km²</strong>
+          </li>
+          <li>
+            <span>Language</span>
+            <strong>{language}</strong>
+          </li>
+        </ul>
       </div>
-    </div>
+    </article>
   );
 };
 

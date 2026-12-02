@@ -11,11 +11,23 @@ const countriesPromiseData = countriesPromise();
 
 function App() {
   return (
-    <>
-      <Suspense fallback={<p>Data are loading...</p>}>
-        <Countries countriesPromise={countriesPromiseData}></Countries>
+    <main>
+      <header className="hero">
+        <h1>🌍 Explore Countries</h1>
+        <p>Flags, capitals, populations and more, all in one place.</p>
+      </header>
+
+      <Suspense
+        fallback={
+          <div className="loader">
+            <div className="spinner"></div>
+            <p>Data is loading...</p>
+          </div>
+        }
+      >
+        <Countries countriesPromise={countriesPromiseData} />
       </Suspense>
-    </>
+    </main>
   );
 }
 
