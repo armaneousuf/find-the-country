@@ -1,8 +1,9 @@
-import { use } from "react";
+import { use, useState } from "react";
 import Country from "../Country/Country";
 
 const Countries = ({ countriesPromise }) => {
   const countries = use(countriesPromise);
+  const [count, setCount] = useState(0);
 
   const visibleCountries = countries
     .filter((country) => country.capital?.capital?.[0])
@@ -18,7 +19,7 @@ const Countries = ({ countriesPromise }) => {
           <h2>
             Showing <span>{visibleCountries.length}</span> countries
           </h2>
-          <p>Visited {} countries</p>
+          <p>Visited <span>{count}</span> countries</p>
           <div className="search-group">
             <label htmlFor="input">Search Country</label>
             <input type="text" id="input" placeholder="search a country" />
@@ -27,7 +28,7 @@ const Countries = ({ countriesPromise }) => {
 
       <div className="grid">
         {visibleCountries.map((country) => (
-          <Country key={country.cca3.cca3} country={country} />
+          <Country key={country.cca3.cca3} country={country} setCount={setCount} />
         ))}
       </div>
     </section>
